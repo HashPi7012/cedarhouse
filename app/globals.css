@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  color-scheme: light;
+
+  --alabaster: #f7f5f0;
+  --surface-card: #efece5;
+  --ink: #1e1d1b;
+  --muted-ink: #5a564e;
+  --sage: #1f3a32;
+  --terracotta: #a0402a;
+  --terracotta-hover: #873522;
+  --line-strong: #8a857a;
+
+  --background: var(--alabaster);
+  --foreground: var(--ink);
+  --card: var(--surface-card);
+  --card-foreground: var(--ink);
+  --popover: var(--alabaster);
+  --popover-foreground: var(--ink);
+  --primary: var(--sage);
+  --primary-foreground: var(--alabaster);
+  --secondary: var(--surface-card);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-card);
+  --muted-foreground: var(--muted-ink);
+  --accent: var(--surface-card);
+  --accent-foreground: var(--ink);
+  --destructive: var(--terracotta-hover);
+  --border: color-mix(in srgb, var(--ink) 12%, transparent);
+  --input: var(--line-strong);
+  --ring: var(--sage);
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-alabaster: var(--alabaster);
+  --color-surface-card: var(--surface-card);
+  --color-ink: var(--ink);
+  --color-muted-ink: var(--muted-ink);
+  --color-sage: var(--sage);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-hover: var(--terracotta-hover);
+  --color-line-strong: var(--line-strong);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--sage) 20%, transparent);
+  }
+}
+
+@keyframes cedar-ring-drift {
+  0% {
+    transform: scale(0.06);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  65% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes cedar-breath {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  36% {
+    transform: scale(1.012);
+  }
+  91% {
+    transform: scale(1);
+  }
+}
+
+@keyframes cedar-seed-breath {
+  0%,
+  91%,
+  100% {
+    opacity: 0.7;
+  }
+  36% {
+    opacity: 1;
+  }
+}
+
+@keyframes cedar-layer-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.cedar-layer {
+  mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 92%);
+  animation: cedar-layer-in 1.2s ease-out both;
+}
+
+.cedar-edge {
+  mask-image: radial-gradient(closest-side, #000 60%, transparent 100%);
+}
+
+.cedar-breath,
+.cedar-ring,
+.cedar-seed {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+
+.cedar-breath {
+  animation: cedar-breath 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cedar-seed {
+  animation: cedar-seed-breath 11s ease-in-out infinite;
+}
+
+.cedar-ring {
+  opacity: 0;
+  animation-name: cedar-ring-drift;
+  animation-duration: 24s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.cedar-layer[data-paused] * {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cedar-layer,
+  .cedar-breath,
+  .cedar-seed {
+    animation: none;
+  }
+
+  .cedar-ring {
+    animation: none;
+    transform: scale(var(--static-scale));
+    opacity: var(--static-opacity);
+  }
+}
+
+@utility focus-ring {
+  outline: none;
+  &:focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: 2px;
+  }
+}
+
+@utility focus-ring-inverse {
+  outline: none;
+  &:focus-visible {
+    outline: 2px solid var(--alabaster);
+    outline-offset: 2px;
+  }
+}
