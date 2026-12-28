@@ -3,6 +3,7 @@ import { Fraunces, Plus_Jakarta_Sans } from "next/font/google"
 import { BookingProvider } from "@/components/booking/booking-provider"
 import { BookingDrawer } from "@/components/booking/booking-drawer"
 import { Toaster } from "@/components/ui/sonner"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import "./globals.css"
 
 const fraunces = Fraunces({
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <BookingDrawer />
         </BookingProvider>
         <Toaster position="top-center" />
+        <SpeedInsights />
       </body>
     </html>
   )
