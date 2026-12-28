@@ -4,6 +4,7 @@ import { BookingProvider } from "@/components/booking/booking-provider"
 import { BookingDrawer } from "@/components/booking/booking-drawer"
 import { Toaster } from "@/components/ui/sonner"
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 
 const fraunces = Fraunces({
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </BookingProvider>
         <Toaster position="top-center" />
         <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   )
